@@ -1,0 +1,3 @@
+router,accuracy,macro_f1,misroutes_per_1000
+TF-IDF + LR (eval-40),0.65,0.61,350
+LLM (eval-40),0.725,0.714,275

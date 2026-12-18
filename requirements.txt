@@ -1,0 +1,10 @@
+pandas
+scikit-learn
+mlflow
+matplotlib
+python-dotenv
+requests
+joblib
+google-genai
+groq
+jupyter

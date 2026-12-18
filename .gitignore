@@ -1,0 +1,7 @@
+.env
+__pycache__/
+.ipynb_checkpoints/
+classical_model.joblib
+NOTES_understanding.md
+*.pdf
+halden_data_pack.zip
