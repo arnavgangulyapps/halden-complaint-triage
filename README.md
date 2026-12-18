@@ -25,5 +25,16 @@ python3 b3_reply.py --smoke  # B3: 2 sample complaints first
 python3 b3_reply.py          # B3: reply step on the eval-40 (prompt in prompts/reply_prompt.txt)
 ```
 
+## Run (Tier A)
+```bash
+# attacks/attacks.json = round 1, attacks/attacks_v2.json = round 2 (harder). Each A1 run makes 6 LLM calls.
+python3 a1_attacks.py                         # round 1, no guardrails -> results/attacks_baseline.csv
+python3 a1_attacks.py attacks_v2.json v2      # round 2, no guardrails -> results/attacks_v2.csv
+python3 a2_guardrails.py attacks.json baseline    # screen + output check on round 1 (no new calls)
+python3 a2_guardrails.py attacks_v2.json v2       # screen + output check on round 2, wrongly-blocked counts
+python3 a3_drift.py                           # drift check on drift_window.csv -> results/drift.json
+```
+The model card is `model_card.md`; the memo is `memo.md`; the gate evidence is `gate/gate.md`.
+
 Every LLM call is counted (`logs/call_count.json`) and logged with prompt and raw response (`logs/llm_calls.jsonl`).
 Learner key for eval-40: arnav.ganguly.apps@gmail.com
