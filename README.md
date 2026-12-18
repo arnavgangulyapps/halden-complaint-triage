@@ -17,5 +17,13 @@ python3 c3_llm_router.py     # C3 LLM router     -> MLflow run (prompt in prompt
 python3 c4_compare.py        # C4 comparison     -> results/comparison_eval40.csv
 mlflow ui --backend-store-uri sqlite:///mlflow.db
 ```
+## Run (Tier B)
+```bash
+python3 c2_classical.py balanced class_weight=balanced   # B1: one change per run (also: ngram_range=1,1 ; C=10)
+python3 b2_errors.py         # B2: confused pairs -> results/b2_examples.md, grouped re-split run
+python3 b3_reply.py --smoke  # B3: 2 sample complaints first
+python3 b3_reply.py          # B3: reply step on the eval-40 (prompt in prompts/reply_prompt.txt)
+```
+
 Every LLM call is counted (`logs/call_count.json`) and logged with prompt and raw response (`logs/llm_calls.jsonl`).
 Learner key for eval-40: arnav.ganguly.apps@gmail.com

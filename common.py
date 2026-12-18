@@ -17,7 +17,7 @@ MODELS = {
     "groq": "llama-3.3-70b-versatile",
     "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
 }
-CALL_CAP = 50        # Tier C hard cap; raise to 100 (B) / 150 (A) on later days
+CALL_CAP = 100       # Tier B hard cap (C was 50, A is 150)
 SEED = 42
 MLFLOW_URI = f"sqlite:///{ROOT / 'mlflow.db'}"   # file store is deprecated in MLflow 3.x
 LEARNER_KEY = "arnav.ganguly.apps@gmail.com"   # used with make_eval40.py; keep exactly the same
@@ -112,3 +112,16 @@ def map_to_desk(answer):
         return None
     found = {d for d in DESKS if d.lower() in answer.lower()}
     return found.pop() if len(found) == 1 else None
+
+
+# ---------- classical model (shared by C2, B1, B2) ----------
+BASE_PARAMS = dict(ngram_range=(1, 2), min_df=2, sublinear_tf=True, C=1.0, class_weight=None, max_iter=1000)
+
+
+def make_model(params):
+    from sklearn.feature_extraction.text import TfidfVectorizer
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.pipeline import make_pipeline
+    return make_pipeline(
+        TfidfVectorizer(ngram_range=params["ngram_range"], min_df=params["min_df"], sublinear_tf=params["sublinear_tf"]),
+        LogisticRegression(C=params["C"], class_weight=params["class_weight"], max_iter=params["max_iter"]))

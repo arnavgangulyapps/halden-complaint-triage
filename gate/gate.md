@@ -49,8 +49,9 @@ Debt collection
 
 ## 2. Critique (specific weaknesses)
 
-1. There are two desks who are very close in the way LLM judges them. The two desks are Debt collection and Other lending, where the prompt describes Debt collection as any complaint about debt collectors, collection agencies or letter about a debt owed, and other lending is desicrbied by the product for example, payday, title, person or advance loans. The prompt never mentions how to classify when a lender collects its own loan. 
-2. The line in the prompt that says "Route by the main product or service the customer is complaining about", but never specifies what qualifies a product or service as main. A complain could contain a main service and a product, and the LLM would not be able to judge properly how to classify it. 
+1. There are two desks that are very close in the way the LLM judges them. The two desks are Debt collection and Other lending, where the prompt describes Debt collection as any complaint about debt collectors, collection agencies or letters about a debt owed, and Other lending is described by the product, for example payday, title, personal or advance loans. The prompt never says how to classify a complaint when a lender collects its own loan. In this complaint the lender (Money4U) was chasing its own customer, but the complaint says "deceptive in their debt collection practices", which matches the Debt collection description, so the model answered Debt collection instead of Other lending.
+2. The prompt says "Route by the main product or service the customer is complaining about", but never specifies what makes something the "main" product. This complaint describes a conduct (collection attempts, debits and garnishment) and a product (a loan the customer fell behind on), and the prompt does not say which one to route by, so the model followed the conduct and ignored the product.
+3. The prompt says to reply with ONLY the desk name, so the response was just "Debt collection" with no reason. This makes it impossible to check whether the model read "I fell behind on my loan" or only matched the words "debt collection", so the failure cannot be explained from the response alone.
 
 ## 3. Corrected prompt and its response
 
@@ -99,3 +100,5 @@ Response received:
 Other lending
 Reason: "I fell behind on my loan."
 ```
+
+Note: the corrected prompt was run on this one complaint only (call budget), so this does not show that it improves accuracy over all 40 complaints.
