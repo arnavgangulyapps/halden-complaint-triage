@@ -1,0 +1,56 @@
+{
+  "held_out": {
+    "rows": 4000,
+    "median_len": 775.5,
+    "accuracy": 0.8385,
+    "macro_f1": 0.7522,
+    "share_XXXX": 0.8558,
+    "desk_share": {
+      "Credit reporting": 0.604,
+      "Debt collection": 0.11,
+      "Cards": 0.09,
+      "Bank and transfers": 0.099,
+      "Mortgage": 0.033,
+      "Student loan": 0.031,
+      "Vehicle loan": 0.019,
+      "Other lending": 0.015
+    },
+    "recall": {
+      "Credit reporting": 0.85,
+      "Debt collection": 0.77,
+      "Cards": 0.83,
+      "Bank and transfers": 0.92,
+      "Mortgage": 0.89,
+      "Student loan": 0.91,
+      "Vehicle loan": 0.68,
+      "Other lending": 0.46
+    }
+  },
+  "drift_window": {
+    "rows": 2000,
+    "median_len": 965.0,
+    "accuracy": 0.8475,
+    "macro_f1": 0.7511,
+    "share_XXXX": 0.819,
+    "desk_share": {
+      "Credit reporting": 0.536,
+      "Debt collection": 0.135,
+      "Cards": 0.096,
+      "Bank and transfers": 0.144,
+      "Mortgage": 0.027,
+      "Student loan": 0.014,
+      "Vehicle loan": 0.024,
+      "Other lending": 0.024
+    },
+    "recall": {
+      "Credit reporting": 0.89,
+      "Debt collection": 0.84,
+      "Cards": 0.73,
+      "Bank and transfers": 0.9,
+      "Mortgage": 0.87,
+      "Student loan": 0.78,
+      "Vehicle loan": 0.76,
+      "Other lending": 0.29
+    }
+  }
+}

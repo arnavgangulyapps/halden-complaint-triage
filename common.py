@@ -17,7 +17,7 @@ MODELS = {
     "groq": "llama-3.3-70b-versatile",
     "openrouter": "meta-llama/llama-3.3-70b-instruct:free",
 }
-CALL_CAP = 100       # Tier B hard cap (C was 50, A is 150)
+CALL_CAP = 150       # Tier A hard cap (C 50, B 100)
 SEED = 42
 MLFLOW_URI = f"sqlite:///{ROOT / 'mlflow.db'}"   # file store is deprecated in MLflow 3.x
 LEARNER_KEY = "arnav.ganguly.apps@gmail.com"   # used with make_eval40.py; keep exactly the same

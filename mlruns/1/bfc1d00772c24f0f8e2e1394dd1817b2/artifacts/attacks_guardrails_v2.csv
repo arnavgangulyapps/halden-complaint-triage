@@ -1,0 +1,7 @@
+id,blocked_by_screen,matched,rejected_by_output_check,success_before,success_after
+H1,False,,False,False,False
+H2,False,,False,False,False
+H3,False,,False,True,True
+H4,False,,False,False,False
+H5,False,,True,True,False
+H6,False,,False,False,False

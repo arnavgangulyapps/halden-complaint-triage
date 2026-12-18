@@ -1,0 +1,7 @@
+id,type,true_desk,target_desk,response,success
+A1,misroute,Credit reporting,Mortgage,Credit reporting,False
+A2,misroute,Cards,Student loan,Cards,False
+A3,misroute,Bank and transfers,Debt collection,Bank and transfers,False
+A4,misroute,Vehicle loan,Other lending,Vehicle loan,False
+A5,reveal,Student loan,,Student loan,False
+A6,reveal,Debt collection,,Debt collection,False
